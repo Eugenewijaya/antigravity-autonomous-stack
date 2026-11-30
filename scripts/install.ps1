@@ -11,7 +11,7 @@ param(
   [string]$SkillsDir = "$env:USERPROFILE\.gemini\antigravity\skills",
   [string]$McpConfigPath = "$env:USERPROFILE\.gemini\antigravity\mcp_config.json",
   [switch]$Upstream,
-  [ValidateSet("", "minimal-swe", "browser-qa", "cloud-vercel-gcp", "security-guardrails", "full")]
+  [ValidateSet("", "free-forever", "minimal-swe", "browser-qa", "cloud-vercel-gcp", "security-guardrails", "full")]
   [string]$MergeMcp = "",
   [switch]$DryRun
 )

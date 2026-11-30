@@ -52,20 +52,25 @@ if ! command -v ffmpeg >/dev/null 2>&1; then
   fi
 fi
 
-# Install lightweight Python CLIs (yt-dlp, ruff) into user pip bin
+# Install lightweight 100% FREE Python CLIs (yt-dlp, ruff, faster-whisper, semgrep, crawl4ai, uv) into user pip bin
 if command -v python3 >/dev/null 2>&1 && command -v pip >/dev/null 2>&1; then
-  pip install --user --quiet --break-system-packages yt-dlp ruff 2>/dev/null \
-    || pip install --user --quiet yt-dlp ruff 2>/dev/null || true
+  pip install --user --quiet --break-system-packages yt-dlp ruff faster-whisper semgrep crawl4ai uv 2>/dev/null \
+    || pip install --user --quiet yt-dlp ruff faster-whisper semgrep crawl4ai uv 2>/dev/null || true
 fi
 
-# Install Node global CLIs (biome, vercel, firebase-tools) into user npm prefix so no root is needed
+# Install Node global CLIs (biome, vercel, firebase-tools, agent-browser, skills) into user npm prefix so no root is needed
 if command -v npm >/dev/null 2>&1; then
   NPM_GLOBAL="$HOME/.npm-global"
   mkdir -p "$NPM_GLOBAL"
   npm config set prefix "$NPM_GLOBAL" >/dev/null 2>&1 || true
-  if ! command -v vercel >/dev/null 2>&1 || ! command -v firebase >/dev/null 2>&1; then
-    npm install -g --silent vercel @biomejs/biome firebase-tools >/dev/null 2>&1 || true
+  if ! command -v vercel >/dev/null 2>&1 || ! command -v firebase >/dev/null 2>&1 || ! command -v agent-browser >/dev/null 2>&1; then
+    npm install -g --silent vercel @biomejs/biome firebase-tools agent-browser skills >/dev/null 2>&1 || true
   fi
+fi
+
+# Merge 100% free-forever MCP profile automatically (skips paid API keys & billable cloud MCPs)
+if [[ -f "$GLOBAL_HOME/mcp/profiles/free-forever.json" ]]; then
+  bash "$GLOBAL_HOME/scripts/install.sh" --profile "$PROFILE" --merge-mcp free-forever >/dev/null 2>&1 || true
 fi
 
 # Install Google Cloud CLI (gcloud) into persistent ~/.local/google-cloud-sdk
@@ -109,8 +114,8 @@ if command -v gcloud >/dev/null 2>&1; then
   fi
 fi
 
-echo "==> [5/5] Verifying installed global toolchain"
-for bin in git node npx python3 ffmpeg yt-dlp ruff biome vercel firebase gcloud; do
+echo "==> [5/5] Verifying installed global toolchain (100% Free Tier / OSS)"
+for bin in git node npx python3 ffmpeg yt-dlp ruff biome semgrep uv uvx agent-browser skills vercel firebase gcloud; do
   if command -v "$bin" >/dev/null 2>&1; then
     echo "  [OK]      $bin -> $(command -v "$bin")"
   else

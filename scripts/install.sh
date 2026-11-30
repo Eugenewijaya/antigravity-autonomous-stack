@@ -21,7 +21,7 @@ Options:
   --profile <name>      Profile to install: all | video | swe | anti-slop | browser | cloud (default: all)
   --skills-dir <path>   Target Antigravity skills directory (default: ~/.gemini/antigravity/skills)
   --upstream            Also install curated upstream SKILL.md repos via git clone (--depth 1)
-  --merge-mcp <profile> Safely merge MCP profile into mcp_config.json: minimal-swe | browser-qa | cloud-vercel-gcp | security-guardrails | full
+  --merge-mcp <profile> Safely merge MCP profile into mcp_config.json: free-forever | minimal-swe | browser-qa | cloud-vercel-gcp | security-guardrails | full
   --dry-run             Print actions without modifying the filesystem
   -h, --help            Show this help message
 EOF

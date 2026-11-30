@@ -26,6 +26,7 @@ Identify the user's primary intent and activate the matching modular skill(s) be
 3. **Anti-Slop Gate Before Delivery**: Every UI change passes an anti-slop critique (`unslop` / `impeccable` / `Gesso-Build`), every code change passes fast static checks (`biome` / `ruff` / `semgrep`), and every user-facing prose artifact is stripped of AI clichés (`humanizer`).
 4. **Verify With Real Execution**: Never claim success without running the actual build, test suite (`vitest` / `playwright`), or rendered media inspection (`ffprobe` / frame screenshot).
 5. **Safe Cloud Operations**: Always preview (`vercel` preview / `terraform plan` / `--dry-run`) before promoting to production on Vercel or Google Cloud Platform (GCP).
+6. **Zero-Cost / Free-Only Default**: Always prefer 100% free open-source local engines (`crawl4ai`, `playwright-mcp`, `chrome-devtools-mcp`, `faster-whisper`, `ffmpeg`, `ruff`, `biome`, `semgrep` OSS, `free-forever.json` MCP profile, Vercel Hobby free tier, GitHub Pages). Automatically **skip** any paid SaaS/API-key services (Firecrawl paid, Exa paid, Apify paid, Sentry paid) and billable cloud resources (GKE, Cloud SQL, paid GCP compute) unless explicitly requested.
 
 ## Global Remote Cloud Access (Cross-Project)
 
