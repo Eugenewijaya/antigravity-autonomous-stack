@@ -4,7 +4,8 @@
 
 - **Total Repositori Terverifikasi Live:** `85` unik (terverifikasi via GitHub API pada `2026-11-30`)
 - **Akumulasi Stars Ekosistem:** `4,214,483+` stars
-- **Termasuk Siap Pakai:** 6 modular `SKILL.md` orchestrators, 5 profil `mcp_config.json`, installer lintas-OS (`install.sh` & `install.ps1`), katalog `JSON`/`CSV`, dan **Interactive Catalog Builder** (`index.html`).
+- **Live Interactive Catalog (GitHub Pages):** https://eugenewijaya.github.io/antigravity-autonomous-stack/
+- **Termasuk Siap Pakai:** 6 modular `SKILL.md` orchestrators, 5 profil `mcp_config.json`, installer lintas-OS (`install.sh` & `install.ps1`), 1-baris cloud bootstrap (`remote-bootstrap.sh`), katalog `JSON`/`CSV`, dan **Interactive Catalog Builder** (`index.html`).
 
 ## Arsitektur Sistem
 

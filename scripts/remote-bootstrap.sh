@@ -58,13 +58,29 @@ if command -v python3 >/dev/null 2>&1 && command -v pip >/dev/null 2>&1; then
     || pip install --user --quiet yt-dlp ruff 2>/dev/null || true
 fi
 
-# Install Node global CLIs (biome, vercel) into user npm prefix so no root is needed
+# Install Node global CLIs (biome, vercel, firebase-tools) into user npm prefix so no root is needed
 if command -v npm >/dev/null 2>&1; then
   NPM_GLOBAL="$HOME/.npm-global"
   mkdir -p "$NPM_GLOBAL"
   npm config set prefix "$NPM_GLOBAL" >/dev/null 2>&1 || true
-  if ! command -v vercel >/dev/null 2>&1; then
-    npm install -g --silent vercel @biomejs/biome >/dev/null 2>&1 || true
+  if ! command -v vercel >/dev/null 2>&1 || ! command -v firebase >/dev/null 2>&1; then
+    npm install -g --silent vercel @biomejs/biome firebase-tools >/dev/null 2>&1 || true
+  fi
+fi
+
+# Install Google Cloud CLI (gcloud) into persistent ~/.local/google-cloud-sdk
+if ! command -v gcloud >/dev/null 2>&1 && [[ ! -x "$HOME/.local/google-cloud-sdk/bin/gcloud" ]]; then
+  ARCH="$(uname -m)"
+  if [[ "$ARCH" == "aarch64" || "$ARCH" == "arm64" ]]; then
+    GCLOUD_ARCH="arm"
+  else
+    GCLOUD_ARCH="x86_64"
+  fi
+  mkdir -p "$HOME/.local"
+  if curl -fsSL "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-linux-${GCLOUD_ARCH}.tar.gz" -o /tmp/gcloud.tar.gz 2>/dev/null; then
+    tar -xzf /tmp/gcloud.tar.gz -C "$HOME/.local"
+    rm -f /tmp/gcloud.tar.gz
+    "$HOME/.local/google-cloud-sdk/install.sh" --quiet --usage-reporting=false --path-update=false --command-completion=false >/dev/null 2>&1 || true
   fi
 fi
 
@@ -77,11 +93,11 @@ add_bashrc_line() {
   grep -qxF "$line" "$HOME/.bashrc" || echo "$line" >> "$HOME/.bashrc"
 }
 
-add_bashrc_line 'export PATH="$HOME/.local/bin:$HOME/.npm-global/bin:$PATH"'
+add_bashrc_line 'export PATH="$HOME/.local/bin:$HOME/.npm-global/bin:$HOME/.local/google-cloud-sdk/bin:$PATH"'
 add_bashrc_line "export ANTIGRAVITY_STACK_HOME=\"$GLOBAL_HOME\""
 add_bashrc_line "export ANTIGRAVITY_DEFAULT_ACCOUNT=\"$GCP_ACCOUNT\""
 
-export PATH="$HOME/.local/bin:$HOME/.npm-global/bin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/.npm-global/bin:$HOME/.local/google-cloud-sdk/bin:$PATH"
 
 # If gcloud is installed and the target account is already authorized, activate it automatically
 if command -v gcloud >/dev/null 2>&1; then
@@ -89,12 +105,12 @@ if command -v gcloud >/dev/null 2>&1; then
     gcloud config set account "$GCP_ACCOUNT" >/dev/null 2>&1 || true
     echo "    [OK] Activated gcloud account: $GCP_ACCOUNT"
   else
-    echo "    [INFO] gcloud installed; run 'gcloud auth login $GCP_ACCOUNT' once to authorize GCP."
+    echo "    [INFO] gcloud installed; run 'gcloud auth login $GCP_ACCOUNT --no-launch-browser' once to authorize GCP."
   fi
 fi
 
 echo "==> [5/5] Verifying installed global toolchain"
-for bin in git node npx python3 ffmpeg yt-dlp ruff biome vercel; do
+for bin in git node npx python3 ffmpeg yt-dlp ruff biome vercel firebase gcloud; do
   if command -v "$bin" >/dev/null 2>&1; then
     echo "  [OK]      $bin -> $(command -v "$bin")"
   else
