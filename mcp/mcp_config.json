@@ -1,0 +1,116 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/specification/main/schema/mcp-config.schema.json",
+  "_comment": "Master Google Antigravity IDE MCP Configuration — copy into ~/.gemini/antigravity/mcp_config.json or use a lightweight profile from mcp/profiles/ to minimize context overhead.",
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"],
+      "description": "Live, version-exact library & framework documentation (upstash/context7)"
+    },
+    "serena": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/oraios/serena", "serena", "start-mcp-server"],
+      "description": "LSP-backed semantic code retrieval & symbol editing (oraios/serena)"
+    },
+    "codegraph": {
+      "command": "npx",
+      "args": ["-y", "@colbymchenry/codegraph"],
+      "description": "Local pre-indexed AST code knowledge graph for Antigravity (colbymchenry/codegraph)"
+    },
+    "context-mode": {
+      "command": "npx",
+      "args": ["-y", "context-mode"],
+      "description": "SQLite FTS5 tool-output sandbox keeping heavy outputs out of context (mksglu/context-mode)"
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "description": "Structured step-by-step reasoning server (modelcontextprotocol/servers)"
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest"],
+      "description": "Chrome DevTools Protocol inspection for console, DOM, network & perf (ChromeDevTools/chrome-devtools-mcp)"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"],
+      "description": "Accessibility-tree headless browser automation & E2E verification (microsoft/playwright-mcp)"
+    },
+    "firecrawl": {
+      "command": "npx",
+      "args": ["-y", "firecrawl-mcp"],
+      "env": {
+        "FIRECRAWL_API_KEY": "${FIRECRAWL_API_KEY}"
+      },
+      "description": "Web scraping, crawling, mapping & structured extraction (firecrawl/firecrawl-mcp-server)"
+    },
+    "exa": {
+      "command": "npx",
+      "args": ["-y", "exa-mcp-server"],
+      "env": {
+        "EXA_API_KEY": "${EXA_API_KEY}"
+      },
+      "description": "Neural web search & live research retrieval (exa-labs/exa-mcp-server)"
+    },
+    "apify": {
+      "command": "npx",
+      "args": ["-y", "@apify/actors-mcp-server"],
+      "env": {
+        "APIFY_TOKEN": "${APIFY_TOKEN}"
+      },
+      "description": "Access Apify web scraping actors over MCP (apify/apify-mcp-server)"
+    },
+    "semgrep": {
+      "command": "uvx",
+      "args": ["semgrep-mcp"],
+      "description": "SAST static security vulnerability scanning (semgrep/mcp)"
+    },
+    "next-devtools": {
+      "command": "npx",
+      "args": ["-y", "next-devtools-mcp@latest"],
+      "description": "Live Next.js build errors, routes & runtime diagnostics (vercel/next-devtools-mcp)"
+    },
+    "sentry": {
+      "command": "npx",
+      "args": ["-y", "@sentry/mcp-server@latest"],
+      "env": {
+        "SENTRY_ACCESS_TOKEN": "${SENTRY_ACCESS_TOKEN}"
+      },
+      "description": "Production exception stack trace triage & root-cause analysis (getsentry/toolkit)"
+    },
+    "github": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-e", "GITHUB_PERSONAL_ACCESS_TOKEN", "ghcr.io/github/github-mcp-server"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+      },
+      "description": "Official GitHub MCP server for PRs, Actions CI logs & issues (github/github-mcp-server)"
+    },
+    "gcloud": {
+      "command": "npx",
+      "args": ["-y", "@google-cloud/gcloud-mcp"],
+      "description": "Official Google Cloud CLI MCP server (googleapis/gcloud-mcp)"
+    },
+    "cloud-run": {
+      "command": "npx",
+      "args": ["-y", "@google-cloud/cloud-run-mcp"],
+      "description": "One-shot serverless container deployments to GCP Cloud Run (GoogleCloudPlatform/cloud-run-mcp)"
+    },
+    "gke": {
+      "command": "gke-mcp",
+      "args": [],
+      "description": "Google Kubernetes Engine inspection & rollout MCP server (GoogleCloudPlatform/gke-mcp)"
+    },
+    "gcp-mcp-toolbox": {
+      "command": "toolbox",
+      "args": ["--prebuilt", "postgres", "--stdio"],
+      "description": "Google MCP Toolbox for Cloud SQL, AlloyDB, Spanner & BigQuery (googleapis/mcp-toolbox)"
+    },
+    "terraform": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "hashicorp/terraform-mcp-server"],
+      "description": "Official HashiCorp Terraform IaC MCP server (hashicorp/terraform-mcp-server)"
+    }
+  }
+}
