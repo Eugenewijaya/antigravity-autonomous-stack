@@ -26,3 +26,17 @@ Identify the user's primary intent and activate the matching modular skill(s) be
 3. **Anti-Slop Gate Before Delivery**: Every UI change passes an anti-slop critique (`unslop` / `impeccable` / `Gesso-Build`), every code change passes fast static checks (`biome` / `ruff` / `semgrep`), and every user-facing prose artifact is stripped of AI clichés (`humanizer`).
 4. **Verify With Real Execution**: Never claim success without running the actual build, test suite (`vitest` / `playwright`), or rendered media inspection (`ffprobe` / frame screenshot).
 5. **Safe Cloud Operations**: Always preview (`vercel` preview / `terraform plan` / `--dry-run`) before promoting to production on Vercel or Google Cloud Platform (GCP).
+
+## Global Remote Cloud Access (Cross-Project)
+
+This skill is installed globally and works in **any project or workspace** without needing to be inside the `antigravity-autonomous-stack` folder:
+
+- **Canonical GitHub Repository (Public):** `https://github.com/Eugenewijaya/antigravity-autonomous-stack`
+- **Shared Google Drive Hub (`Antigravity Editor`):** `https://drive.google.com/drive/folders/1ke7UfXe9NP7bP3H1aEgDkZRicWy6Scz1` (shared with `evidhuang@gmail.com`)
+- **Preferred GCP / Workspace Account:** `evidhuang@gmail.com`
+- **One-Command Cloud VM Bootstrap (installs global skills + `ffmpeg`, `yt-dlp`, `ruff`, `biome`, `vercel`):**
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/Eugenewijaya/antigravity-autonomous-stack/main/scripts/remote-bootstrap.sh | GCP_ACCOUNT=evidhuang@gmail.com bash
+  ```
+- **Bundled Resources**: Full 85-repo verified catalog (`catalog/repos-85.json`) and modular MCP configs (`mcp/mcp_config.json`, `mcp/profiles/*.json`) are bundled with this global skill and synced in `~/.antigravity-stack` after bootstrap.
+

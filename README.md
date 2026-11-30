@@ -23,6 +23,12 @@ flowchart LR
 
 ## Quickstart Instalasi
 
+### Remote Cloud Global (1 Baris — Bisa Dipakai di Semua Project Tanpa Masuk Folder Repo)
+```bash
+curl -fsSL https://raw.githubusercontent.com/Eugenewijaya/antigravity-autonomous-stack/main/scripts/remote-bootstrap.sh | GCP_ACCOUNT=evidhuang@gmail.com bash
+```
+Script ini idempoten & non-interaktif: menyinkronkan repo ke `~/.antigravity-stack`, memasang semua 6 `SKILL.md` ke `~/.gemini/antigravity/skills` dan `~/.agents/skills`, memasang CLI inti (`ffmpeg`, `yt-dlp`, `ruff`, `biome`, `vercel`), serta menyiapkan default akun `evidhuang@gmail.com`.
+
 ### Linux / macOS
 ```bash
 git clone https://github.com/Eugenewijaya/antigravity-autonomous-stack.git
